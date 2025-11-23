@@ -1,0 +1,22 @@
+[0.536s] Invoking command in '/home/user/ros2_ws/gz_ros2_aruco_ws/src/ros2_aruco/ros2_aruco': PYTHONPATH=/home/user/ros2_ws/build/ros2_aruco/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/user/ros2_ws/install/ros2_aruco/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../../../build/ros2_aruco build --build-base /home/user/ros2_ws/build/ros2_aruco/build install --record /home/user/ros2_ws/build/ros2_aruco/install.log --single-version-externally-managed install_data
+[0.734s] running egg_info
+[0.735s] writing ../../../../build/ros2_aruco/ros2_aruco.egg-info/PKG-INFO
+[0.735s] writing dependency_links to ../../../../build/ros2_aruco/ros2_aruco.egg-info/dependency_links.txt
+[0.735s] writing entry points to ../../../../build/ros2_aruco/ros2_aruco.egg-info/entry_points.txt
+[0.735s] writing requirements to ../../../../build/ros2_aruco/ros2_aruco.egg-info/requires.txt
+[0.735s] writing top-level names to ../../../../build/ros2_aruco/ros2_aruco.egg-info/top_level.txt
+[0.736s] reading manifest file '../../../../build/ros2_aruco/ros2_aruco.egg-info/SOURCES.txt'
+[0.736s] writing manifest file '../../../../build/ros2_aruco/ros2_aruco.egg-info/SOURCES.txt'
+[0.736s] running build
+[0.737s] running build_py
+[0.737s] running install
+[0.737s] running install_lib
+[0.742s] running install_data
+[0.742s] running install_egg_info
+[0.743s] removing '/home/user/ros2_ws/install/ros2_aruco/lib/python3.10/site-packages/ros2_aruco-0.1.0-py3.10.egg-info' (and everything under it)
+[0.743s] Copying ../../../../build/ros2_aruco/ros2_aruco.egg-info to /home/user/ros2_ws/install/ros2_aruco/lib/python3.10/site-packages/ros2_aruco-0.1.0-py3.10.egg-info
+[0.744s] running install_scripts
+[0.754s] Installing aruco_generate_marker script to /home/user/ros2_ws/install/ros2_aruco/lib/ros2_aruco
+[0.754s] Installing aruco_node script to /home/user/ros2_ws/install/ros2_aruco/lib/ros2_aruco
+[0.754s] writing list of installed files to '/home/user/ros2_ws/build/ros2_aruco/install.log'
+[0.768s] Invoked command in '/home/user/ros2_ws/gz_ros2_aruco_ws/src/ros2_aruco/ros2_aruco' returned '0': PYTHONPATH=/home/user/ros2_ws/build/ros2_aruco/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/user/ros2_ws/install/ros2_aruco/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../../../build/ros2_aruco build --build-base /home/user/ros2_ws/build/ros2_aruco/build install --record /home/user/ros2_ws/build/ros2_aruco/install.log --single-version-externally-managed install_data

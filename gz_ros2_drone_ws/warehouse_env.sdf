@@ -1,0 +1,306 @@
+<?xml version="1.0" ?>
+<sdf version='1.10'>
+  <world name='warehouse_env'>
+    <gravity>0 0 -9.81</gravity>
+    <physics name='1ms' type='ignored'>
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1</real_time_factor>
+      <real_time_update_rate>1000</real_time_update_rate>
+    </physics>
+
+    <!-- 기본 시스템 플러그인 -->
+    <plugin name='gz::sim::systems::Physics' filename='gz-sim-physics-system'/>
+    <plugin name='gz::sim::systems::UserCommands' filename='gz-sim-user-commands-system'/>
+    <plugin name='gz::sim::systems::SceneBroadcaster' filename='gz-sim-scene-broadcaster-system'/>
+    <plugin name='gz::sim::systems::Imu' filename='gz-sim-imu-system'/>
+    <plugin name='gz::sim::systems::Contact' filename='gz-sim-contact-system'/>
+    <plugin name='gz::sim::systems::Sensors' filename='gz-sim-sensors-system'>
+      <render_engine>ogre2</render_engine>
+    </plugin>
+
+    <magnetic_field>5.5645e-06 2.28758e-05 -4.23884e-05</magnetic_field>
+    <atmosphere type='adiabatic'/>
+
+    <scene>
+      <ambient>0.4 0.4 0.4 1</ambient>
+      <background>0.7 0.7 0.7 1</background>
+      <shadows>true</shadows>
+    </scene>
+
+    <!-- ground plane -->
+    <model name='ground_plane'>
+      <static>true</static>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>1 1</size>
+            </plane>
+          </geometry>
+          <surface>
+            <friction><ode/></friction>
+            <bounce/><contact/>
+          </surface>
+        </collision>
+        <visual name='visual'>
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>100 100</size>
+            </plane>
+          </geometry>
+          <material>
+            <ambient>0.8 0.8 0.8 1</ambient>
+            <diffuse>0.8 0.8 0.8 1</diffuse>
+            <specular>0.8 0.8 0.8 1</specular>
+          </material>
+        </visual>
+        <pose>0 0 0 0 0 0</pose>
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <mass>1</mass>
+          <inertia>
+            <ixx>1</ixx><ixy>0</ixy><ixz>0</ixz>
+            <iyy>1</iyy><iyz>0</iyz><izz>1</izz>
+          </inertia>
+        </inertial>
+        <enable_wind>false</enable_wind>
+      </link>
+      <pose>0 0 0 0 0 0</pose>
+      <self_collide>false</self_collide>
+    </model>
+
+    <!-- 창고 환경 -->
+    <include>
+      <uri>https://fuel.gazebosim.org/1.0/MovAi/models/Warehouse</uri>
+      <name>warehouse_env</name>
+      <pose>0 0 0 0 0 0</pose>
+    </include>
+
+    <!-- 태양 조명 -->
+    <light name='sun' type='directional'>
+      <pose>0 0 10 0 0 0</pose>
+      <cast_shadows>true</cast_shadows>
+      <intensity>1</intensity>
+      <direction>-0.5 0.1 -0.9</direction>
+      <diffuse>0.8 0.8 0.8 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <attenuation>
+        <range>1000</range>
+        <linear>0.01</linear>
+        <constant>0.9</constant>
+        <quadratic>0.001</quadratic>
+      </attenuation>
+    </light>
+
+    <!-- X4 UAV from Gazebo Fuel + control plugins -->
+    <include>
+      <pose>2 -26 0 0 0 1.5708</pose>
+      <uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/X4 UAV Config 1</uri>
+
+      <plugin filename="gz-sim-multicopter-motor-model-system"
+        name="gz::sim::systems::MulticopterMotorModel">
+        <robotNamespace>X4</robotNamespace>
+        <jointName>rotor_0_joint</jointName>
+        <linkName>rotor_0</linkName>
+        <turningDirection>ccw</turningDirection>
+        <timeConstantUp>0.0182</timeConstantUp>
+        <timeConstantDown>0.0182</timeConstantDown>
+        <maxRotVelocity>1000.0</maxRotVelocity>
+        <motorConstant>1.269e-05</motorConstant>
+        <momentConstant>0.016754</momentConstant>
+        <commandSubTopic>command/motor_speed</commandSubTopic>
+        <actuator_number>0</actuator_number>
+        <rotorDragCoefficient>2.0673e-04</rotorDragCoefficient>
+        <rotorDragCoefficient>0</rotorDragCoefficient>
+        <rollingMomentCoefficient>0</rollingMomentCoefficient>
+        <motorSpeedPubTopic>motor_speed/0</motorSpeedPubTopic>
+        <rotorVelocitySlowdownSim>2</rotorVelocitySlowdownSim>
+        <motorType>velocity</motorType>
+      </plugin>
+      <plugin filename="gz-sim-multicopter-motor-model-system"
+        name="gz::sim::systems::MulticopterMotorModel">
+        <robotNamespace>X4</robotNamespace>
+        <jointName>rotor_1_joint</jointName>
+        <linkName>rotor_1</linkName>
+        <turningDirection>cw</turningDirection>
+        <timeConstantUp>0.0182</timeConstantUp>
+        <timeConstantDown>0.0182</timeConstantDown>
+        <maxRotVelocity>1000.0</maxRotVelocity>
+        <motorConstant>1.269e-05</motorConstant>
+        <momentConstant>0.016754</momentConstant>
+        <commandSubTopic>command/motor_speed</commandSubTopic>
+        <actuator_number>1</actuator_number>
+        <rotorDragCoefficient>2.0673e-04</rotorDragCoefficient>
+        <rotorDragCoefficient>0</rotorDragCoefficient>
+        <rollingMomentCoefficient>0</rollingMomentCoefficient>
+        <motorSpeedPubTopic>motor_speed/1</motorSpeedPubTopic>
+        <rotorVelocitySlowdownSim>2</rotorVelocitySlowdownSim>
+        <motorType>velocity</motorType>
+      </plugin>
+      <plugin filename="gz-sim-multicopter-motor-model-system"
+        name="gz::sim::systems::MulticopterMotorModel">
+        <robotNamespace>X4</robotNamespace>
+        <jointName>rotor_2_joint</jointName>
+        <linkName>rotor_2</linkName>
+        <turningDirection>ccw</turningDirection>
+        <timeConstantUp>0.0182</timeConstantUp>
+        <timeConstantDown>0.0182</timeConstantDown>
+        <maxRotVelocity>1000.0</maxRotVelocity>
+        <motorConstant>1.269e-05</motorConstant>
+        <momentConstant>0.016754</momentConstant>
+        <commandSubTopic>command/motor_speed</commandSubTopic>
+        <actuator_number>2</actuator_number>
+        <rotorDragCoefficient>2.0673e-04</rotorDragCoefficient>
+        <rotorDragCoefficient>0</rotorDragCoefficient>
+        <rollingMomentCoefficient>0</rollingMomentCoefficient>
+        <motorSpeedPubTopic>motor_speed/2</motorSpeedPubTopic>
+        <rotorVelocitySlowdownSim>2</rotorVelocitySlowdownSim>
+        <motorType>velocity</motorType>
+      </plugin>
+      <plugin filename="gz-sim-multicopter-motor-model-system"
+        name="gz::sim::systems::MulticopterMotorModel">
+        <robotNamespace>X4</robotNamespace>
+        <jointName>rotor_3_joint</jointName>
+        <linkName>rotor_3</linkName>
+        <turningDirection>cw</turningDirection>
+        <timeConstantUp>0.0182</timeConstantUp>
+        <timeConstantDown>0.0182</timeConstantDown>
+        <maxRotVelocity>1000.0</maxRotVelocity>
+        <motorConstant>1.269e-05</motorConstant>
+        <momentConstant>0.016754</momentConstant>
+        <commandSubTopic>command/motor_speed</commandSubTopic>
+        <actuator_number>3</actuator_number>
+        <rotorDragCoefficient>2.0673e-04</rotorDragCoefficient>
+        <rotorDragCoefficient>0</rotorDragCoefficient>
+        <rollingMomentCoefficient>0</rollingMomentCoefficient>
+        <motorSpeedPubTopic>motor_speed/3</motorSpeedPubTopic>
+        <rotorVelocitySlowdownSim>2</rotorVelocitySlowdownSim>
+        <motorType>velocity</motorType>
+      </plugin>
+      <plugin filename="gz-sim-multicopter-motor-model-system"
+        name="gz::sim::systems::MulticopterMotorModel">
+        <robotNamespace>X4</robotNamespace>
+        <jointName>rotor_4_joint</jointName>
+        <linkName>rotor_4</linkName>
+        <turningDirection>ccw</turningDirection>
+        <timeConstantUp>0.0182</timeConstantUp>
+        <timeConstantDown>0.0182</timeConstantDown>
+        <maxRotVelocity>1000.0</maxRotVelocity>
+        <motorConstant>1.269e-05</motorConstant>
+        <momentConstant>0.016754</momentConstant>
+        <commandSubTopic>command/motor_speed</commandSubTopic>
+        <actuator_number>4</actuator_number>
+        <rotorDragCoefficient>2.0673e-04</rotorDragCoefficient>
+        <rotorDragCoefficient>0</rotorDragCoefficient>
+        <rollingMomentCoefficient>0</rollingMomentCoefficient>
+        <motorSpeedPubTopic>motor_speed/4</motorSpeedPubTopic>
+        <rotorVelocitySlowdownSim>2</rotorVelocitySlowdownSim>
+        <motorType>velocity</motorType>
+      </plugin>
+      <plugin filename="gz-sim-multicopter-motor-model-system"
+        name="gz::sim::systems::MulticopterMotorModel">
+        <robotNamespace>X4</robotNamespace>
+        <jointName>rotor_5_joint</jointName>
+        <linkName>rotor_5</linkName>
+        <turningDirection>cw</turningDirection>
+        <timeConstantUp>0.0182</timeConstantUp>
+        <timeConstantDown>0.0182</timeConstantDown>
+        <maxRotVelocity>1000.0</maxRotVelocity>
+        <motorConstant>1.269e-05</motorConstant>
+        <momentConstant>0.016754</momentConstant>
+        <commandSubTopic>command/motor_speed</commandSubTopic>
+        <actuator_number>5</actuator_number>
+        <rotorDragCoefficient>2.0673e-04</rotorDragCoefficient>
+        <rotorDragCoefficient>0</rotorDragCoefficient>
+        <rollingMomentCoefficient>0</rollingMomentCoefficient>
+        <motorSpeedPubTopic>motor_speed/5</motorSpeedPubTopic>
+        <rotorVelocitySlowdownSim>2</rotorVelocitySlowdownSim>
+        <motorType>velocity</motorType>
+      </plugin>
+
+      <plugin
+        filename="gz-sim-multicopter-control-system"
+        name="gz::sim::systems::MulticopterVelocityControl">
+        <robotNamespace>X4</robotNamespace>
+        <commandSubTopic>cmd_vel</commandSubTopic>
+        <enableSubTopic>enable</enableSubTopic>
+        <comLinkName>base_link</comLinkName>
+        <velocityGain>6 6 10</velocityGain>
+        <attitudeGain>4 4 2</attitudeGain>
+        <angularRateGain>0.7 0.7 0.7</angularRateGain>
+        <maximumLinearAcceleration>1 1 2</maximumLinearAcceleration>
+        <maximumLinearVelocity>5 5 5</maximumLinearVelocity>
+        <maximumAngularVelocity>3 3 3</maximumAngularVelocity>
+        <linearVelocityNoiseMean>0 0 0</linearVelocityNoiseMean>
+        <linearVelocityNoiseStdDev>0.1105 0.1261 0.0947</linearVelocityNoiseStdDev>
+        <angularVelocityNoiseMean>0 0 0</angularVelocityNoiseMean>
+        <angularVelocityNoiseStdDev>0.004 0.004 0.004</angularVelocityNoiseStdDev>
+
+        <rotorConfiguration>
+          <rotor><jointName>rotor_0_joint</jointName><forceConstant>1.269e-05</forceConstant><momentConstant>1.6754e-2</momentConstant><direction>1</direction></rotor>
+          <rotor><jointName>rotor_1_joint</jointName><forceConstant>1.269e-05</forceConstant><momentConstant>1.6754e-2</momentConstant><direction>-1</direction></rotor>
+          <rotor><jointName>rotor_2_joint</jointName><forceConstant>1.269e-05</forceConstant><momentConstant>1.6754e-2</momentConstant><direction>1</direction></rotor>
+          <rotor><jointName>rotor_3_joint</jointName><forceConstant>1.269e-05</forceConstant><momentConstant>1.6754e-2</momentConstant><direction>-1</direction></rotor>
+          <rotor><jointName>rotor_4_joint</jointName><forceConstant>1.269e-05</forceConstant><momentConstant>1.6754e-2</momentConstant><direction>1</direction></rotor>
+          <rotor><jointName>rotor_5_joint</jointName><forceConstant>1.269e-05</forceConstant><momentConstant>1.6754e-2</momentConstant><direction>-1</direction></rotor>
+        </rotorConfiguration>
+      </plugin>
+      <plugin filename="gz-sim-odometry-publisher-system"
+        name="gz::sim::systems::OdometryPublisher">
+        <dimensions>3</dimensions>
+      </plugin>
+    </include>
+
+    <!-- Husky -->
+    <include>
+      <uri>https://fuel.gazebosim.org/1.0/openrobotics/models/marble_husky_sensor_config_1</uri>
+      <name>marble_husky_sensor_config_1</name>
+      <pose>-2 -26 0 0 0 1.5708</pose>
+    </include>    
+
+    <!-- Forklift (드론 시작점 근처 배치) -->
+    <include>
+      <uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/Forklift</uri>
+      <name>forklift_1</name>
+      <!-- 드론 이륙 간섭 피하도록 중앙에서 살짝 떨어진 위치로 이동 -->
+      <pose>10 -20 0 0 0 0</pose>
+    </include>
+
+    <!-- ArUco marker box (기존) -->
+    <include>
+      <uri>model://aruco_box</uri>
+      <name>aruco_box_1</name>
+      <pose>0 5 2.025 0 0 1.5708</pose>
+    </include>
+
+    <!-- 빈 선반 배열 (1.5배 크기: 4.8 x 1.8 x 3.75), 90도 회전 -->
+    <!-- Row 1 (x = -10): y = -10, -5, 0, 5, 10 -->
+    <include><uri>model://empty_shelf</uri><name>empty_shelf_row1_a</name><pose>-10 -10 0 0 0 1.5708</pose></include>
+    <include><uri>model://empty_shelf</uri><name>empty_shelf_row1_b</name><pose>-10 -5 0 0 0 1.5708</pose></include>
+    <include><uri>model://empty_shelf</uri><name>empty_shelf_row1_c</name><pose>-10 0 0 0 0 1.5708</pose></include>
+    <include><uri>model://empty_shelf</uri><name>empty_shelf_row1_d</name><pose>-10 5 0 0 0 1.5708</pose></include>
+    <include><uri>model://empty_shelf</uri><name>empty_shelf_row1_e</name><pose>-10 10 0 0 0 1.5708</pose></include>
+
+    <!-- Row 2 (x = 0): y = -10, -5, 0, 5, 10 (정가운데) -->
+    <include><uri>model://empty_shelf</uri><name>empty_shelf_row2_a</name><pose>0 -10 0 0 0 1.5708</pose></include>
+    <include><uri>model://empty_shelf</uri><name>empty_shelf_row2_b</name><pose>0 -5 0 0 0 1.5708</pose></include>
+    <include><uri>model://empty_shelf</uri><name>empty_shelf_row2_c</name><pose>0 0 0 0 0 1.5708</pose></include>
+    <include><uri>model://empty_shelf</uri><name>empty_shelf_row2_d</name><pose>0 5 0 0 0 1.5708</pose></include>
+    <include><uri>model://empty_shelf</uri><name>empty_shelf_row2_e</name><pose>0 10 0 0 0 1.5708</pose></include>
+
+    <!-- Row 3 (x = 10): y = -10, -5, 0, 5, 10 -->
+    <include><uri>model://empty_shelf</uri><name>empty_shelf_row3_a</name><pose>10 -10 0 0 0 1.5708</pose></include>
+    <include><uri>model://empty_shelf</uri><name>empty_shelf_row3_b</name><pose>10 -5 0 0 0 1.5708</pose></include>
+    <include><uri>model://empty_shelf</uri><name>empty_shelf_row3_c</name><pose>10 0 0 0 0 1.5708</pose></include>
+    <include><uri>model://empty_shelf</uri><name>empty_shelf_row3_d</name><pose>10 5 0 0 0 1.5708</pose></include>
+    <include><uri>model://empty_shelf</uri><name>empty_shelf_row3_e</name><pose>10 10 0 0 0 1.5708</pose></include>
+
+    <!-- 선반 위 ArUco 박스 몇 개 배치 (중간 선반 높이 2.025m) -->
+    <include><uri>model://aruco_box</uri><name>aruco_box_on_shelf_1</name><pose>-10 -10 2.025 0 0 1.5708</pose></include>
+    <include><uri>model://aruco_box</uri><name>aruco_box_on_shelf_2</name><pose>0 0 2.025 0 0 1.5708</pose></include>
+    <include><uri>model://aruco_box</uri><name>aruco_box_on_shelf_3</name><pose>10 10 2.025 0 0 1.5708</pose></include>
+
+  </world>
+</sdf>
